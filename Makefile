@@ -83,7 +83,6 @@ help:
 	@echo "We're using $(CONTAINER_ENGINE) on $(BUILDARCH)"
 	@echo "Would build version $(APP_VERSION)"
 	@echo "DEV image: $(IMGDEVTAG)"
-	@echo "RELEASE images: $(IMGRELNAME):$(shell ./build/getver patch '<majorversion>')"
 
 # Get sha256 digest for latest DEV image
 .PHONY: get-dev-image-digests
@@ -167,7 +166,7 @@ sbom-release:
 	CONTAINER_ENGINE=${CONTAINER_ENGINE} bash ./build/trivy.sh image $(IMGRELTAG) --no-progress
 	CONTAINER_ENGINE=${CONTAINER_ENGINE} bash ./build/trivy.sh image --scanners vuln --format spdx-json --output /sbom/sbom-v$(APP_VERSION).json $(IMGRELTAG)
 	git add sbom/sbom-v$(APP_VERSION).json
-	git commit -m "Added SBOM for $$(bash ./build/getver patches)"
+	git commit -m "Added SBOM for $(APP_VERSION)"
 
 # Push RELEASE images for all major versions
 .PHONY: push-release
