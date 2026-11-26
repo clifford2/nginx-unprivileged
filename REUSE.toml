@@ -1,7 +1,7 @@
 version = 1
 
 [[annotations]]
-path = ["README.md", ".version", "build/templates/default-index.html", ".env", "CHANGELOG.md"]
+path = ["README.md"]
 precedence = "closest"
 SPDX-FileCopyrightText = "© 2024 Clifford Weinmann <https://www.cliffordweinmann.com/>"
 SPDX-License-Identifier = "MIT-0"

@@ -26,7 +26,7 @@ while [ $cnt -lt $max ]
 do
 	sleep $sleep
 	(( cnt = cnt + 1 ))
-	$curl --silent --head "${baseurl}/healthz.json" | sed -e 's/\r//g' | grep -q -w 200
+	$curl --silent --head "${baseurl}/" | sed -e 's/\r//g' | grep -q -w 200
 	if [ $? -eq 0 ]
 	then
 		ok=1
